@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Applyra — Your Applications. Our AI. Your Future.</title>
+<meta name="description" content="Applyra — upload your documents once. Our AI applies to universities and scholarships for you. First application free, then $9.99 per application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090F; --bg2:#11101A; --card:#171522; --card2:#1D1B29; --line:#262335; --line2:#322E47;
+  --text:#FFFFFF; --muted:#A1A1AA; --muted2:#7E779A;
+  --primary:#8B5CF6; --secondary:#A78BFA; --accent:#C4B5FD; --primary-dark:#7C3AED;
+  --green:#22C55E; --amber:#F59E0B; --red:#EF4444; --cyan:#38BDF8;
+  --radius:16px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--secondary);text-decoration:none}
+a:hover{text-decoration:underline}
+button,[role="button"],select,input,summary{min-height:44px}
+button{font-family:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+
+/* ---------- animations ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}100%{transform:translate(0,0)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scanMove{0%{top:4%}100%{top:92%}}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes checkPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.stagger>*{opacity:0;animation:fadeUp .6s var(--ease) forwards}
+.stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.13s}
+.stagger>*:nth-child(3){animation-delay:.21s}.stagger>*:nth-child(4){animation-delay:.29s}
+.stagger>*:nth-child(5){animation-delay:.37s}.stagger>*:nth-child(6){animation-delay:.45s}
+
+/* demo banner */
+.demo-banner{background:var(--amber);color:#1A1200;text-align:center;font-weight:800;font-size:14.5px;letter-spacing:.01em;padding:11px 16px;line-height:1.45;position:relative;z-index:61}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(9,9,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);animation:fadeIn .5s ease}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;flex:none;box-shadow:0 6px 20px rgba(139,92,246,.4);animation:floaty 5s ease-in-out infinite}
+.logo span small{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.02em;line-height:1.1}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;transition:.2s}
+.nav-links a:hover{color:#fff;background:var(--card);text-decoration:none}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-actions .btn,.header-actions button.btn{white-space:nowrap}
+.btn.signin{background:transparent;border-color:var(--line2);color:var(--text)}
+.btn.signin:hover{border-color:var(--primary);background:var(--card);box-shadow:none}
+.hero-signin{margin-top:14px;font-size:13.5px;color:var(--muted);animation:fadeUp .7s .36s var(--ease) both}
+.hero-signin button{background:none;border:0;color:var(--secondary);font:inherit;font-weight:700;cursor:pointer;padding:4px 2px;min-height:auto;text-decoration:underline;text-underline-offset:3px}
+.auth-form{display:grid;gap:14px;margin-top:16px}
+.auth-form .field label{margin-bottom:6px}
+.auth-form input[type="text"],.auth-form input[type="email"],.auth-form input[type="password"]{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;min-height:44px}
+.auth-form input:focus{outline:2px solid var(--secondary);outline-offset:1px;border-color:var(--primary)}
+.auth-benefits{display:grid;gap:8px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.auth-benefits span{display:flex;gap:8px;align-items:flex-start}
+.auth-benefits i{color:var(--green);font-style:normal;flex:none}
+.auth-switch{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+.auth-switch button{background:none;border:0;color:var(--secondary);font:inherit;font-weight:700;cursor:pointer;padding:4px;min-height:auto;text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .18s var(--ease),background .18s,box-shadow .18s,border-color .18s;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;min-height:44px}
+.btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 26px rgba(139,92,246,.35)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.secondary{background:transparent;border-color:var(--line2);color:var(--text)}
+.btn.secondary:hover{border-color:var(--primary);background:var(--card);box-shadow:none}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn.red{background:linear-gradient(135deg,#EF4444,#B91C1C)} .btn.red:hover{box-shadow:0 10px 26px rgba(239,68,68,.35)}
+.btn.green{background:linear-gradient(135deg,#22C55E,#15803D)}
+.btn.sm{padding:8px 13px;min-height:38px;font-size:13px;border-radius:10px}
+.btn.loading{pointer-events:none;opacity:.75}
+.btn.loading::before{content:"";width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line2);background:var(--card);color:var(--secondary)}
+.pill.green{color:#86EFAC;border-color:#14532D;background:#0B1F14}
+.pill.amber{color:#FCD34D;border-color:#78350F;background:#1F1606}
+.pill.red{color:#FCA5A5;border-color:#7F1D1D;background:#220D0D}
+
+/* hero */
+.hero{padding:64px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.22),transparent 65%);top:-220px;right:-120px;animation:drift 14s ease-in-out infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.13),transparent 65%);bottom:-180px;left:-100px;animation:drift 18s ease-in-out infinite reverse;pointer-events:none}
+.particle{position:absolute;border-radius:50%;background:var(--accent);opacity:.5;animation:floaty 7s ease-in-out infinite;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.04;animation:fadeUp .7s var(--ease)}
+.hero h1 em{font-style:normal;color:var(--secondary)}
+.hero .lead{font-size:17px;color:var(--muted);margin-top:16px;max-width:560px;animation:fadeUp .7s .12s var(--ease) both}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;animation:fadeUp .7s .22s var(--ease) both}
+.hero-points{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--muted);animation:fadeUp .7s .32s var(--ease) both}
+.hero-points span{display:inline-flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;flex:none;animation:pulseDot 2s infinite}
+.price-strip{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .7s .28s var(--ease) both}
+.price-chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:170px;transition:.25s}
+.price-chip:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 30px rgba(139,92,246,.18)}
+.price-chip b{font-size:20px}
+.price-chip span{display:block;font-size:12px;color:var(--muted)}
+.globe-card{background:radial-gradient(600px 300px at 70% 20%,rgba(139,92,246,.35),transparent 60%),linear-gradient(160deg,#1B1830,#12101D);border:1px solid var(--line2);border-radius:22px;padding:26px;position:relative;overflow:hidden;min-height:320px;animation:fadeUp .8s .18s var(--ease) both}
+.globe{width:210px;height:210px;border-radius:50%;margin:6px auto 14px;position:relative;background:radial-gradient(circle at 32% 30%,#C4B5FD,#7C3AED 45%,#2E1065 78%);box-shadow:0 0 60px rgba(139,92,246,.45),inset -18px -14px 40px rgba(0,0,0,.45);animation:floaty 6s ease-in-out infinite}
+.globe::before,.globe::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%}
+.globe::after{inset:14px 58px}
+.orbit{position:absolute;inset:-16px -30px;border:1.5px solid rgba(167,139,250,.4);border-radius:50%;transform:rotate(-14deg);animation:spin 26s linear infinite}
+.globe-card h3{text-align:center;font-size:20px}
+.globe-card p{text-align:center;color:var(--muted);font-size:14px}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.mini-stats div{background:rgba(9,9,15,.55);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.mini-stats b{display:block;font-size:17px}.mini-stats span{font-size:11px;color:var(--muted)}
+
+/* sections */
+section{padding:52px 0}
+.sec-head{max-width:720px;margin-bottom:26px}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:15px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.card.hoverable:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.55);box-shadow:0 16px 38px rgba(139,92,246,.16)}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.num{width:34px;height:34px;border-radius:10px;background:rgba(139,92,246,.16);color:var(--secondary);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px;border:1px solid rgba(139,92,246,.3)}
+.icon{font-size:22px;margin-bottom:10px;display:block}
+.bar-track{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:10px}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--secondary));width:0;transition:width 1.1s var(--ease)}
+.bar-fill.green{background:linear-gradient(90deg,#16A34A,var(--green))}
+
+/* app shell */
+.shell{background:#0E0D15;border:1px solid var(--line2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:236px 1fr;min-height:640px;position:relative}
+.side{background:#12101B;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;transition:margin .35s var(--ease),width .35s var(--ease);z-index:5}
+.side .logo{font-size:19px;padding:2px 8px 14px}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:11px 12px;border-radius:11px;cursor:pointer;min-height:44px;transition:.2s;position:relative}
+.side button:hover{background:var(--card);color:#fff;transform:translateX(2px)}
+.side button.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.3)}
+.side .badge{margin-left:auto;background:var(--primary);color:#fff;font-size:11px;padding:1px 7px;border-radius:999px}
+.side button.active .badge{background:#fff;color:var(--primary-dark)}
+.side-foot{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side-foot b{font-size:13px}.side-foot p{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.shell.collapsed{grid-template-columns:0 1fr}
+.shell.collapsed .side{margin-left:-260px;opacity:0;pointer-events:none}
+.main{padding:20px;min-width:0}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--muted);font-size:13px;cursor:text;transition:.2s}
+.search:hover{border-color:var(--line2)}
+.search input{background:none;border:0;color:var(--text);font:inherit;width:100%;outline:none;min-height:auto}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:grid;place-items:center;font-weight:800;flex:none}
+.icon-btn{width:42px;height:42px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:17px;position:relative;transition:.2s;flex:none}
+.icon-btn:hover{border-color:var(--primary)}
+.icon-btn .nbadge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+.dropdown{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--card2);border:1px solid var(--line2);border-radius:14px;min-width:230px;padding:8px;box-shadow:0 22px 50px rgba(0,0,0,.55);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.22s var(--ease);z-index:40}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu button,.menu a{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:13.5px;font-weight:600;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:42px}
+.menu button:hover,.menu a:hover{background:var(--card);text-decoration:none}
+.menu .mhead{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.welcome{border-radius:18px;padding:22px;background:radial-gradient(500px 220px at 80% 0%,rgba(139,92,246,.42),transparent 60%),linear-gradient(150deg,#241E42,#151225);border:1px solid var(--line2);margin-bottom:16px;animation:fadeUp .6s var(--ease)}
+.welcome h3{font-size:24px;font-weight:800}
+.welcome p{color:#D6D0F5;font-size:14px;margin-top:4px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s var(--ease)}
+.stat:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5);box-shadow:0 12px 28px rgba(139,92,246,.14)}
+.stat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:rgba(139,92,246,.15);margin-bottom:10px}
+.stat b{font-size:24px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.stat .up{color:var(--green);font-size:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:1.15fr 1fr .9fr;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .25s}
+.panel h4{margin:0 0 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h4 a{font-size:12px}
+.deadline{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.deadline:last-child{border-bottom:0}
+.deadline .bar{width:4px;border-radius:4px;background:var(--primary);flex:none}
+.deadline b{font-size:13px;display:block}.deadline span{font-size:12px;color:var(--muted)}
+.days{margin-left:auto;font-size:11px;font-weight:700;background:rgba(239,68,68,.15);color:#FCA5A5;padding:3px 8px;border-radius:999px;height:fit-content;white-space:nowrap}
+.days.soft{background:rgba(139,92,246,.18);color:var(--secondary)}
+.donut{width:130px;height:130px;margin:4px auto;border-radius:50%;display:grid;place-items:center;position:relative;transition:transform .3s}
+.donut:hover{transform:scale(1.03)}
+.donut::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}
+.donut b{position:relative;font-size:22px}.donut small{position:relative;display:block;text-align:center;color:var(--green);font-size:11px}
+.checkrow{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;color:var(--muted)}
+.checkrow i{color:var(--green);font-style:normal}
+.view{display:none}.view.active{display:block;animation:fadeUp .45s var(--ease)}
+.progress{display:flex;align-items:center;gap:0;margin-top:14px}
+.progress .step{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative;padding-top:18px}
+.progress .step::before{content:"✓";position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px}
+.progress .step::after{content:"";position:absolute;top:11px;left:calc(-50% + 12px);right:calc(50% + 12px);height:2px;background:var(--green)}
+.progress .step:first-child::after{display:none}
+.progress .step.todo::before{content:"";background:var(--card2);border:2px solid var(--line2)}
+.progress .step.todo::after{background:var(--line2)}
+.skeleton{border-radius:12px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+
+/* AI assistant */
+.ai-head{display:flex;align-items:center;gap:10px}
+.ai-orb{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:21px;background:radial-gradient(circle at 32% 28%,#DDD6FE,#8B5CF6 55%,#4C1D95);box-shadow:0 0 22px rgba(139,92,246,.55);animation:floaty 4.5s ease-in-out infinite}
+.ai-status{font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.ai-status i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulseDot 1.8s infinite}
+.chatlog{display:grid;gap:10px;max-height:300px;overflow-y:auto;padding-right:2px}
+.msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13.5px;animation:popIn .35s var(--ease);line-height:1.55}
+.msg.ai{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg .muted{color:var(--muted)} .msg.me .muted{color:#E9E4FF}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:4px 2px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--secondary);animation:blink 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+.chat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;min-height:38px;transition:.2s}
+.chip:hover{border-color:var(--primary);transform:translateY(-1px);background:rgba(139,92,246,.12)}
+.chip:active{transform:scale(.96)}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px;min-height:44px}
+.send-btn{width:44px;height:44px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-size:16px;cursor:pointer;flex:none;transition:.2s}
+.send-btn:hover{transform:scale(1.06)} .send-btn:active{transform:scale(.94)}
+
+/* vault */
+.dropzone{border:2px dashed var(--line2);border-radius:18px;padding:28px 18px;text-align:center;background:rgba(139,92,246,.04);transition:.25s;cursor:pointer;position:relative;overflow:hidden}
+.dropzone:hover,.dropzone.drag{border-color:var(--primary);background:rgba(139,92,246,.1);transform:scale(1.005)}
+.dropzone .dz-icon{font-size:34px;display:block;margin-bottom:8px;animation:floaty 4s ease-in-out infinite}
+.scanbox{position:relative;border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--card2);overflow:hidden;margin-top:12px;display:none}
+.scanbox.on{display:block;animation:fadeUp .4s var(--ease)}
+.scanline{position:absolute;left:10px;right:10px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--secondary),transparent);box-shadow:0 0 14px rgba(167,139,250,.8);animation:scanMove 1.6s ease-in-out infinite alternate}
+.pipe{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.pipe span{flex:1;min-width:86px;text-align:center;font-size:11px;font-weight:700;padding:8px 4px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);color:var(--muted2);transition:.3s}
+.pipe span.on{background:rgba(139,92,246,.16);border-color:var(--primary);color:#fff}
+.pipe span.done{background:#0B1F14;border-color:#14532D;color:#86EFAC}
+.pipe span.done::before{content:"✓ "}
+.vault-cat{border-top:3px solid var(--primary)}
+.vault-cat ul{list-style:none;margin:10px 0 0;padding:0}
+.vault-cat li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.vault-cat li:last-child{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.ok{background:#0B1F14;color:#86EFAC}.st.warn{background:#1F1606;color:#FCD34D}.st.miss{background:#220D0D;color:#FCA5A5}
+.st.ok.pop{animation:checkPop .5s var(--ease)}
+.history-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;animation:fadeUp .4s var(--ease)}
+.history-item:last-child{border:0}
+
+/* opp cards */
+.opp{display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.opp .meta{display:flex;gap:8px;flex-wrap:wrap}
+.opp .foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* forms */
+label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+select,input[type="text"],input[type="number"]{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;min-height:44px}
+input[type="range"]{width:100%;accent-color:var(--primary)}
+.result{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--card2);font-size:14px;transition:.3s}
+.result.good{border-color:#14532D}.result.mid{border-color:#78350F}.result.bad{border-color:#7F1D1D}
+
+/* workspace */
+.ws{display:grid;grid-template-columns:250px 1fr 280px;gap:14px}
+.ws .panel h4{font-size:13px}
+.task{display:flex;gap:9px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:.3s}
+.task:last-child{border:0}.task i{font-style:normal}
+.task.done{color:var(--text)} .task.done i{color:var(--green)}
+.task.run{color:#fff}.task.run i{color:var(--secondary);animation:spin 1.2s linear infinite;display:inline-block}
+.browser{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff;color:#111;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.browser-bar{background:#EDEDF2;padding:9px 12px;display:flex;gap:8px;align-items:center;font-size:12px;color:#555}
+.browser-bar .url{flex:1;background:#fff;border:1px solid #DDD;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser-body{padding:18px;min-height:300px}
+.browser-body h4{color:#111;font-size:16px;margin:0 0 4px}
+.frow{margin-bottom:12px}.frow label{color:#444;font-size:12px}
+.frow .field{border:1px solid #D4D4DC;border-radius:8px;padding:9px 11px;font-size:13px;background:#FAFAFC;color:#222;transition:.4s}
+.frow .field.filled{border-color:var(--primary);background:#F5F1FF}
+.log{font-size:12px;color:var(--muted)}
+.log div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;animation:fadeUp .35s var(--ease)}
+.log div:last-child{border:0}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;text-align:center;color:var(--muted);transition:.35s}
+.stage b{display:block;color:var(--text);font-size:13px;margin-top:4px}
+.stage.on{border-color:var(--primary);background:rgba(139,92,246,.1);transform:translateY(-2px)}
+.stage.done{border-color:#14532D;background:rgba(34,197,94,.07)}
+.approval{border:1px solid #78350F;background:#1F1606;border-radius:14px;padding:14px;margin-top:12px;animation:popIn .4s var(--ease)}
+
+/* pricing */
+.price-hero{text-align:center;max-width:640px;margin:0 auto 28px}
+.price-card{position:relative}
+.price-card.featured{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 18px 50px rgba(139,92,246,.18)}
+.price-big{font-size:44px;font-weight:900;letter-spacing:-.03em}
+.price-card ul{list-style:none;padding:0;margin:14px 0}
+.price-card li{padding:6px 0;font-size:14px;color:var(--muted);display:flex;gap:8px}
+.price-card li i{color:var(--green);font-style:normal}
+.calc-out{font-size:15px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+
+/* faq / footer / toast / modal */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px;transition:border-color .25s}
+details[open]{border-color:rgba(139,92,246,.5)}
+summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .plus{transition:transform .3s var(--ease);color:var(--secondary);font-size:20px}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:14px;padding:0 0 16px;animation:fadeUp .35s var(--ease)}
+/* ---- premium footer ---- */
+.site-footer{position:relative;background:#050508;color:#A1A1AA;font-size:14px;padding:0 0 110px;overflow:hidden;isolation:isolate}
+.site-footer::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 260px at 50% -40px,rgba(139,92,246,.16),transparent 65%),radial-gradient(420px 200px at 88% 10%,rgba(124,58,237,.10),transparent 60%);pointer-events:none;z-index:-1}
+.footer-accent{height:1px;background:linear-gradient(90deg,transparent 0%,rgba(139,92,246,.15) 18%,#8B5CF6 42%,#A78BFA 55%,#C4B5FD 62%,rgba(139,92,246,.15) 82%,transparent 100%);box-shadow:0 0 18px rgba(139,92,246,.35)}
+.footer-inner{padding-top:56px}
+.foot-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:40px 48px}
+.footer-brand .logo{font-size:24px}
+.footer-brand-desc{margin-top:16px;max-width:380px;color:#B8B3C7;font-size:14.5px;line-height:1.7}
+.footer-brand-tag{margin-top:10px;font-size:12.5px;letter-spacing:.04em;color:#8B7FB8;font-weight:600;text-transform:uppercase}
+.footer-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.footer-badges span{font-size:11.5px;font-weight:600;color:#D6D0F5;border:1px solid #2A253F;background:#0E0C18;padding:6px 10px;border-radius:999px}
+.footer-col h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 16px}
+.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.footer-col li{padding:0}
+.footer-link{position:relative;display:inline-flex;align-items:center;gap:6px;color:#A1A1AA;font-size:14px;font-weight:500;padding:7px 0;min-height:36px;text-decoration:none;transition:color .25s var(--ease),transform .25s var(--ease)}
+.footer-link::after{content:"";position:absolute;left:0;bottom:3px;height:1px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .3s var(--ease)}
+.footer-link:hover{color:#fff;text-decoration:none;transform:translateX(4px)}
+.footer-link:hover::after{width:100%}
+.footer-link .arr{font-size:12px;color:var(--secondary);opacity:0;transform:translateX(-4px);transition:.25s var(--ease)}
+.footer-link:hover .arr{opacity:1;transform:translateX(0)}
+.footer-disclaimers{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.disclaimer-card{background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,0)),#0B0A12;border:1px solid #1E1B2E;border-radius:16px;padding:20px 22px;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.disclaimer-card:hover{border-color:rgba(139,92,246,.35)}
+.disclaimer-card h5{margin:0 0 8px;color:#EDE9FE;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.disclaimer-card h5::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--primary),transparent);display:inline-block}
+.disclaimer-card p{color:#8E8A9E;font-size:13px;line-height:1.75}
+.footer-divider{height:1px;background:linear-gradient(90deg,transparent,#262335 20%,#322E47 50%,#262335 80%,transparent);margin:44px 0 0;border:0}
+.footer-credit{text-align:center;padding-top:36px}
+.footer-credit-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7E779A;font-weight:700}
+.footer-credit-name{margin-top:10px;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff}
+.footer-credit-name em{font-style:normal;background:linear-gradient(90deg,#A78BFA,#8B5CF6 55%,#C4B5FD);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.footer-credit-line{width:56px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--accent));margin:16px auto 0;box-shadow:0 0 14px rgba(139,92,246,.55)}
+.footer-copy{margin-top:18px;color:#E4E0F0;font-size:14px;font-weight:600}
+.footer-copy-sub{margin-top:6px;color:#6F6A85;font-size:12.5px;line-height:1.6}
+@media(max-width:820px){
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-brand{grid-column:1 / -1}
+  .footer-disclaimers{grid-template-columns:1fr}
+  .footer-inner{padding-top:44px}
+}
+@media(max-width:520px){
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .site-footer{padding-bottom:104px}
+}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(80px);opacity:0;background:#1F1B2E;border:1px solid var(--primary);color:#fff;padding:13px 18px;border-radius:13px;font-size:14px;font-weight:600;z-index:200;transition:.35s var(--ease);max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.modal-back{position:fixed;inset:0;background:rgba(4,4,8,.72);backdrop-filter:blur(4px);z-index:150;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-back.open{display:flex;animation:fadeIn .25s ease}
+.modal{background:var(--card2);border:1px solid var(--line2);border-radius:20px;max-width:520px;width:100%;padding:24px;max-height:86vh;overflow-y:auto;animation:popIn .3s var(--ease)}
+.modal h3{font-size:20px;margin-bottom:8px}
+.bottom-nav{display:none}
+.empty{border:1.5px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:13.5px}
+
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .g4,.stat-grid{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .ws{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(3,1fr)}
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;top:0;left:0;bottom:0;width:264px;transform:translateX(-105%);transition:transform .35s var(--ease);box-shadow:30px 0 60px rgba(0,0,0,.5)}
+  .side.open{transform:none}
+  .shell.collapsed{grid-template-columns:1fr}
+  .shell.collapsed .side{margin:0;opacity:1;pointer-events:auto}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(17,16,26,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:10px;cursor:pointer;min-height:52px}
+  .bottom-nav button span{font-size:19px}
+  .bottom-nav button.active{color:#fff;background:rgba(139,92,246,.18)}
+  .toast{bottom:96px}
+}
+@media(max-width:600px){
+  .g2,.g3,.g4,.stat-grid{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .nav{gap:10px}
+  .header-actions{margin-left:auto;gap:6px}
+  .header-actions .btn{padding:9px 12px;font-size:13px;min-height:40px}
+  .header-actions .btn.signin{padding:9px 10px}
+  section{padding:38px 0}
+  .hero{padding-top:34px}
+  .foot-grid{grid-template-columns:1fr}
+  .main{padding:14px}
+  .msg{max-width:94%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner" role="note">DEMO PREVIEW — No real account or application data is saved here</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">A</span><span>Applyra<small>Your Applications. Our AI.</small></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#vault">Document Vault</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#workspace">AI Workspace</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn signin" type="button" onclick="openAuth('signin')">Sign In</button>
+      <button class="btn" type="button" onclick="openAuth('signup')">Sign Up — Create Account</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <span class="particle" style="width:6px;height:6px;top:18%;left:8%"></span>
+  <span class="particle" style="width:4px;height:4px;top:64%;left:44%;animation-delay:1.2s"></span>
+  <span class="particle" style="width:5px;height:5px;top:26%;left:52%;animation-delay:2s"></span>
+  <span class="particle" style="width:4px;height:4px;top:78%;left:12%;animation-delay:.6s"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">✦ AI-powered application platform for students</span>
+      <h1 style="margin-top:16px">Your Applications.<br>Our AI. <em>Your Future.</em></h1>
+      <p class="lead">Upload your documents <strong style="color:#fff">once</strong> to your secure Applyra vault. Pick a university or scholarship, authorise that one application — and Applyra AI fills the forms and uploads your documents on the official portal for you. You watch every step live.</p>
+      <div class="hero-cta">
+        <button class="btn" type="button" onclick="openAuth('signup')">Create Account — Sign Up Free →</button>
+        <a class="btn secondary" href="#dashboard">Apply with Applyra</a>
+        <a class="btn secondary" href="#how">See how it works</a>
+      </div>
+      <p class="hero-signin">Already have an account? <button type="button" onclick="openAuth('signin')">Sign in</button> · New student? Create your own account — your data stays only in your account.</p>
+      <div class="price-strip">
+        <div class="price-chip"><span>First eligible application</span><b>FREE</b><span>once per verified student</span></div>
+        <div class="price-chip"><span>Every application after that</span><b>$9.99</b><span>per application · no subscription</span></div>
+      </div>
+      <div class="hero-points">
+        <span><i class="dot"></i> No CAPTCHA / OTP bypass — ever</span>
+        <span><i class="dot"></i> You authorise every single application</span>
+        <span><i class="dot"></i> STOP AI NOW control</span>
+      </div>
+    </div>
+    <div class="globe-card" aria-hidden="true">
+      <div class="globe"><div class="orbit"></div></div>
+      <h3>Apply Smart. Go Global.</h3>
+      <p>One vault. Every portal. Germany, UK, USA, Europe &amp; beyond.</p>
+      <div class="mini-stats">
+        <div><b>1×</b><span>Upload documents</span></div>
+        <div><b>10</b><span>Tracked stages</span></div>
+        <div><b>$9.99</b><span>Per application</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Upload once. Apply everywhere.</h2>
+      <p>The full Applyra flow — from signup to a real, confirmed submission on the official portal. Nothing is ever submitted without your authorisation for that exact application.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <div class="card hoverable"><div class="num">1</div><h3>Create &amp; verify your account</h3><p>Register with your email, verify it, and complete your personal and academic profile. One student, one account — your data is saved only in your own account. If the same identity data is used on a second account, that second account is blocked directly. Your verified Applyra email is the only email ever used on external portals.</p></div>
+      <div class="card hoverable"><div class="num">2</div><h3>Upload documents once</h3><p>Passport, transcripts, certificates, CV, SOP and financial documents go into your encrypted vault — one time only. Applyra AI reads, classifies and checks every file.</p></div>
+      <div class="card hoverable"><div class="num">3</div><h3>Find an opportunity</h3><p>Search fully funded scholarships, government programmes and universities. Every listing links to its official source — deadlines and criteria come from the official portal.</p></div>
+      <div class="card hoverable"><div class="num">4</div><h3>Eligibility check</h3><p>Applyra compares your profile — CGPA, degree level, language tests, documents — against the requirements and explains the result: Eligible, Potentially eligible, or what is missing.</p></div>
+      <div class="card hoverable"><div class="num">5</div><h3>Authorise that application</h3><p>You see the destination URL, fees, documents and data to be submitted, then explicitly authorise that one application. One authorisation never covers future applications.</p></div>
+      <div class="card hoverable"><div class="num">6</div><h3>AI applies — you watch live</h3><p>An isolated AI browser worker opens the approved portal, fills forms and uploads your vault documents — on your own private screen share that only you can watch. No other student can ever see your screen or information. Legal declarations are confirmed by you directly. Submission is recorded only when the portal itself confirms it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Your student dashboard</h2>
+      <p>A live, interactive preview of the Applyra workspace — switch sections in the sidebar, chat with the assistant, upload a document and watch it get verified. Every student has their <b style="color:#fff">own separate account</b>, and their data is saved <b style="color:#fff">only inside that specific account</b> — no other student can ever see, use or mix with your documents. If the same data appears on a second account, that second account is <b style="color:#FCA5A5">blocked directly</b>.</p>
+    </div>
+    <div class="shell reveal" id="shell">
+      <aside class="side" id="sidebar" aria-label="Dashboard navigation">
+        <div class="logo"><span class="logo-mark" style="width:30px;height:30px;font-size:16px">A</span><span>Applyra<small>Your Applications. Our AI.</small></span></div>
+        <button class="active" data-view="overview">🏠 Overview</button>
+        <button data-view="docs">📁 My Documents</button>
+        <button data-view="schol">🎓 Find Scholarships</button>
+        <button data-view="apps">📨 Active Applications</button>
+        <button data-view="pay">💳 Payments</button>
+        <button data-view="notif">🔔 Notifications <span class="badge" id="notifBadge">3</span></button>
+        <button data-view="security">🛡️ Security &amp; Identity</button>
+        <div class="side-foot">
+          <b>⭐ Your First Application is Free!</b>
+          <p>One free application per verified identity. After that, $9.99 per application.</p>
+          <button class="btn sm" style="width:100%" onclick="showToast('Your free credit is ready — pick an opportunity to start.');switchView('schol')">Use free credit</button>
+        </div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <button class="icon-btn" id="collapseBtn" aria-label="Toggle sidebar" title="Collapse / expand sidebar">☰</button>
+          <div class="search"><input id="topSearch" type="text" placeholder="Search scholarships, universities…  (Ctrl + K)" aria-label="Search opportunities"></div>
+          <span class="pill green">● Identity Verified</span>
+          <div class="dropdown">
+            <button class="icon-btn" id="bellBtn" aria-label="Notifications" title="Notifications">🔔<span class="nbadge" id="bellBadge">3</span></button>
+            <div class="menu" id="bellMenu" role="menu">
+              <div class="mhead"><b style="font-size:14px">Notifications</b><p class="tiny muted">Latest updates on your applications</p></div>
+              <button onclick="switchView('notif');closeMenus()">⏰ Deadline tracker — Erasmus window opens Oct–Jan</button>
+              <button onclick="switchView('docs');closeMenus()">📄 All documents verified — vault at 100%</button>
+              <button onclick="switchView('pay');closeMenus()">🎁 Free application credit is active</button>
+              <button onclick="markAllRead()">✓ Mark all as read</button>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button style="display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);cursor:pointer;padding:4px" id="profileBtn" aria-haspopup="true" title="Profile menu">
+              <span class="avatar">S</span><span style="text-align:left"><b style="font-size:14px;display:block;line-height:1.1">Student Account</b><span class="tiny muted">Your account · Preview</span></span><span class="muted">▾</span>
+            </button>
+            <div class="menu" id="profileMenu" role="menu">
+              <div class="mhead"><b style="font-size:14px">Student Account</b><p class="tiny muted">Your verified student account</p></div>
+              <button onclick="showToast('Profile: personal & academic details live here in the full app.');closeMenus()">👤 My Profile</button>
+              <button onclick="switchView('security');closeMenus()">🛡️ Security &amp; Identity</button>
+              <button onclick="switchView('pay');closeMenus()">💳 Payments &amp; credit</button>
+              <button onclick="showToast('Settings: notifications, privacy and data export live here.');closeMenus()">⚙️ Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div class="view active" id="view-overview">
+          <div class="welcome">
+            <h3>Welcome back, Student! 👋</h3>
+            <p>Let's find your dream university with the power of AI.</p>
+            <button class="btn sm" style="margin-top:12px" onclick="switchView('schol')">Explore Opportunities →</button>
+          </div>
+          <div class="stat-grid stagger" id="statGrid">
+            <div class="stat"><div class="ic">✈️</div><b data-count="1">0</b><span>Total Applications</span> <span class="up">↑ 0%</span></div>
+            <div class="stat"><div class="ic">✅</div><b data-count="1">0</b><span>Successful Submissions</span> <span class="up">↑ 100%</span></div>
+            <div class="stat"><div class="ic">🕐</div><b data-count="0">0</b><span>In Progress</span> <span class="up">↑ 0%</span></div>
+            <div class="stat"><div class="ic">⚡</div><b data-count="1">0</b><span>Available Credit</span> <span class="pill green" style="margin-left:4px">Free</span></div>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <div class="ai-head" style="margin-bottom:12px">
+                <div class="ai-orb" aria-hidden="true">🤖</div>
+                <div style="flex:1;min-width:0">
+                  <b style="font-size:14.5px;display:block">Applyra AI Assistant</b>
+                  <span class="ai-status"><i></i><span id="aiStateText">Idle — ready to help</span></span>
+                </div>
+                <span class="pill green">● Online</span>
+              </div>
+              <div class="chatlog" id="chatlog" aria-live="polite">
+                <div class="msg ai"><b>Hi there! 👋</b><br>I'm your Applyra AI. How can I help you today?<br><span class="muted">I can check eligibility, review documents and start an application — using only your own verified data.</span></div>
+              </div>
+              <div class="chips">
+                <button class="chip" onclick="askAI('Find scholarships for me')">🎓 Find scholarships</button>
+                <button class="chip" onclick="askAI('Check my eligibility')">✓ Check my eligibility</button>
+                <button class="chip" onclick="askAI('Review my documents')">⬆ Review documents</button>
+                <button class="chip" onclick="askAI('Start a new application')">🚀 Start a new application</button>
+              </div>
+              <div class="chat-input">
+                <button class="icon-btn" id="attachBtn" title="Attach a document" aria-label="Attach a document">📎</button>
+                <input type="file" id="attachInput" hidden accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <input type="text" id="chatText" placeholder="Type your message…" aria-label="Message the assistant">
+                <button class="send-btn" id="chatSend" aria-label="Send message">➤</button>
+              </div>
+              <p class="tiny muted" style="margin-top:8px" id="attachNote">Attach a file and the assistant will scan &amp; classify it into your vault.</p>
+            </div>
+            <div class="panel">
+              <h4>📅 Upcoming Deadlines <a href="#opportunities">View All →</a></h4>
+              <div class="deadline"><span class="bar"></span><div><b>Chevening Scholarship — UK</b><span>Master's · Fully funded · check official site for cycle dates</span></div><span class="days">Official ↗</span></div>
+              <div class="deadline"><span class="bar"></span><div><b>Erasmus Mundus Joint Masters</b><span>EU · Most programmes open Oct–Jan</span></div><span class="days soft">Oct–Jan</span></div>
+              <div class="deadline"><span class="bar"></span><div><b>DAAD Scholarships — Germany</b><span>Master's &amp; PhD · dates vary by programme</span></div><span class="days soft">Varies</span></div>
+              <p class="tiny muted" style="margin-top:10px">Deadlines always confirmed on the official portal before any application starts.</p>
+            </div>
+            <div class="panel">
+              <h4>🛡️ Document Status <a href="#vault">View All →</a></h4>
+              <div class="donut" id="donut" style="background:conic-gradient(var(--green) 0deg, var(--green) 0deg, var(--bg2) 0deg)"><div><b id="donutPct">0%</b><small>Verified</small></div></div>
+              <div class="checkrow"><i>✓</i> Identity Documents</div>
+              <div class="checkrow"><i>✓</i> Academic Records</div>
+              <div class="checkrow"><i>✓</i> Language Certificates</div>
+              <div class="checkrow"><i>✓</i> Financial Documents</div>
+              <div class="checkrow"><i>✓</i> Other Documents</div>
+              <div class="bar-track"><div class="bar-fill green" data-bar="100"></div></div>
+              <div class="result good" style="margin-top:10px;text-align:center;padding:10px">All documents are verified! ✅</div>
+            </div>
+          </div>
+          <div class="cols" style="margin-top:12px;grid-template-columns:1.3fr 1.1fr .8fr">
+            <div class="panel">
+              <h4>🚀 Your Applications <a href="#workspace">View All →</a></h4>
+              <b style="font-size:15px">Example University — Graduate Scholarship</b>
+              <p class="small muted">Submitted via official portal · Ref: shown only after portal confirmation</p>
+              <span class="pill green" style="margin-top:8px">● Submitted &amp; Confirmed</span>
+              <div class="progress">
+                <div class="step">Authorised</div><div class="step">Processing</div><div class="step">Submitted</div><div class="step">Confirmed</div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>⭐ Discover Opportunities <a href="#opportunities">View All →</a></h4>
+              <b style="font-size:15px">Fully Funded Scholarships 2026–27</b>
+              <p class="small muted">Master's &amp; PhD · UK · EU · Germany · USA</p>
+              <div class="chips"><button class="chip" onclick="switchView('schol')">Apply with Applyra →</button></div>
+            </div>
+            <div class="panel">
+              <h4>⚡ Quick Actions</h4>
+              <div class="chips" style="flex-direction:column;align-items:stretch;margin-top:0">
+                <button class="chip" onclick="switchView('docs')">⬆ Upload Documents</button>
+                <button class="chip" onclick="document.getElementById('eligibility').scrollIntoView({behavior:'smooth'})">🛡️ Check Eligibility</button>
+                <button class="chip" onclick="switchView('schol')">🔍 Find Scholarships</button>
+                <button class="chip" onclick="showToast('Support: our team replies inside your dashboard — usually within a few hours.')">🎧 Contact Support</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCS VIEW -->
+        <div class="view" id="view-docs">
+          <h3 style="margin-bottom:6px">My Documents — Secure Vault</h3>
+          <p class="small muted" style="margin-bottom:14px">Uploaded once, reused for every application. Formats: PDF, JPG, JPEG, PNG, DOC, DOCX. Originals are never altered; every version is kept in your history. <b style="color:#fff">Try it:</b> drop a file below and watch the full verification pipeline run.</p>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a document">
+            <span class="dz-icon">☁️⬆️</span>
+            <b>Drag &amp; drop your document here</b>
+            <p class="small muted">or click to browse — PDF, JPG, PNG, DOC up to 25 MB</p>
+            <input type="file" id="vaultInput" hidden accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+          </div>
+          <div class="scanbox" id="scanbox" aria-live="polite">
+            <div class="scanline" id="scanline"></div>
+            <b id="scanFile" style="font-size:14px">document.pdf</b>
+            <p class="small muted" id="scanMsg">Uploading…</p>
+            <div class="bar-track"><div class="bar-fill" id="scanBar" style="transition:width .5s var(--ease)"></div></div>
+            <div class="pipe" id="pipe">
+              <span data-p="0">Uploading</span><span data-p="1">Scanning</span><span data-p="2">AI Reading</span><span data-p="3">Verification</span><span data-p="4">Verified</span>
+            </div>
+          </div>
+          <div class="grid g2" style="margin-top:14px">
+            <div class="panel"><h4>Identity</h4><div class="checkrow"><i>✓</i> Passport <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> CNIC / National ID <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> Passport-size photograph <span class="st ok" style="margin-left:auto">Verified</span></div></div>
+            <div class="panel"><h4>Academic</h4><div class="checkrow"><i>✓</i> Matric &amp; Intermediate certificates <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> University transcript <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> Enrolment certificate <span class="st ok" style="margin-left:auto">Verified</span></div></div>
+            <div class="panel"><h4>Language &amp; Application</h4><div class="checkrow"><i>✓</i> English proficiency / MOI <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> CV, SOP &amp; Motivation letter <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> Recommendation letters ×2 <span class="st ok" style="margin-left:auto">Verified</span></div></div>
+            <div class="panel"><h4>Financial</h4><div class="checkrow"><i>✓</i> Bank statement <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> Sponsor letter <span class="st ok" style="margin-left:auto">Verified</span></div><div class="checkrow"><i>✓</i> Income certificate <span class="st ok" style="margin-left:auto">Verified</span></div></div>
+          </div>
+          <div class="panel" style="margin-top:12px">
+            <h4>🕘 Upload history</h4>
+            <div id="historyList">
+              <div class="history-item"><span>🪪</span><div style="flex:1"><b>Passport.pdf</b><span class="muted small" style="display:block">Identity · Verified · cross-checked against your profile</span></div><span class="st ok">Verified</span></div>
+              <div class="history-item"><span>🎓</span><div style="flex:1"><b>Transcript.pdf</b><span class="muted small" style="display:block">Academic · Verified · CGPA extracted and matched</span></div><span class="st ok">Verified</span></div>
+            </div>
+          </div>
+          <div class="result" style="margin-top:12px">🔒 <b>Isolation guarantee:</b> your vault is private to your account (row-level security). Your documents are only ever sent to a portal inside an application <b>you</b> authorised.</div>
+        </div>
+
+        <!-- SCHOL VIEW -->
+        <div class="view" id="view-schol">
+          <h3 style="margin-bottom:6px">Find Scholarships</h3>
+          <p class="small muted" style="margin-bottom:14px">Real programmes, linked to their official websites. Click any card for full details. Always confirm the current deadline and criteria on the official site — Applyra checks them again before starting.</p>
+          <div class="grid g2" id="scholGrid"></div>
+        </div>
+
+        <!-- APPS VIEW -->
+        <div class="view" id="view-apps">
+          <h3 style="margin-bottom:6px">Active Applications</h3>
+          <p class="small muted" style="margin-bottom:14px">Statuses: Draft · Eligibility review · Documents missing · Payment required · Awaiting authorisation · Queued · Processing · Awaiting your action · Submitted · Rejected by portal · Failed · Cancelled. “Submitted” appears only after the portal confirms it.</p>
+          <div class="empty" style="margin-bottom:12px">📭<br><b style="color:#fff;display:block;margin:6px 0 2px">No application in progress right now</b>Start from Find Scholarships — your first eligible application is free.<br><button class="btn sm" style="margin-top:12px" onclick="switchView('schol')">Start new application</button></div>
+          <div class="panel"><h4>Application history</h4><p class="small muted">Every submitted application keeps its university, submission date, portal confirmation reference, documents used and full timeline here — permanently, even after your free credit is used.</p></div>
+        </div>
+
+        <!-- PAY VIEW -->
+        <div class="view" id="view-pay">
+          <h3 style="margin-bottom:6px">Payments</h3>
+          <p class="small muted" style="margin-bottom:14px">Applyra fee is separate from any university application fee charged by the portal itself.</p>
+          <div class="grid g2">
+            <div class="panel"><h4>Your credit</h4><b style="font-size:26px">1 free application</b><p class="small muted">Granted once per verified identity — not per email. See the identity rule below.</p><div class="bar-track"><div class="bar-fill green" data-bar="100"></div></div><p class="tiny muted" style="margin-top:6px">Free credit: available</p></div>
+            <div class="panel"><h4>After your free application</h4><b style="font-size:26px">$9.99 <span class="small muted">/ application</span></b><p class="small muted">Pay per application via secure hosted checkout (international cards &amp; Pakistani payment methods where supported). Retrying the same failed application never charges you again without a new paid authorisation.</p></div>
+          </div>
+          <div class="panel" style="margin-top:12px"><h4>Payment history</h4><div class="empty">🧾 No payments yet.<br><span class="small">Receipts, refunds and webhook-verified records will appear here.</span></div></div>
+        </div>
+
+        <!-- NOTIF VIEW -->
+        <div class="view" id="view-notif">
+          <h3 style="margin-bottom:12px">Notifications</h3>
+          <div class="panel" style="margin-bottom:10px">⏰ <b>Deadline tracker</b><p class="small muted">Erasmus Mundus programmes typically open October–January. We'll alert you when your shortlisted programme opens.</p></div>
+          <div class="panel" style="margin-bottom:10px">📄 <b>Document expiry alerts</b><p class="small muted">Your passport expiry is monitored — you'll be warned well before it can block an application.</p></div>
+          <div class="panel">✅ <b>All documents verified</b><p class="small muted">Your vault reached 100% for your current shortlist.</p></div>
+          <button class="btn secondary sm" style="margin-top:12px" onclick="markAllRead()">Mark all as read</button>
+        </div>
+
+        <!-- SECURITY VIEW -->
+        <div class="view" id="view-security">
+          <h3 style="margin-bottom:6px">Security &amp; Identity — One Person, One Verified Identity</h3>
+          <p class="small muted" style="margin-bottom:14px">Every student gets their own separate account, and their data is saved only inside that specific account. Strict duplicate-identity protection keeps every student's data separate, protects the one-free-application rule — and a second account carrying the same data is <b style="color:#FCA5A5">blocked directly</b>.</p>
+          <div class="grid g2">
+            <div class="panel"><h4>🔒 Complete data isolation</h4><p class="small muted">Each student's profile, documents, applications and payments live in their own isolated account space with row-level security. Browser sessions, cookies and <b style="color:#fff">live screen shares are never shared between students</b> — your application screen is private to you alone, and no other student can view your information, documents or progress. A worker receives only your authorised data for your one application.</p></div>
+            <div class="panel" style="border-color:#7F1D1D"><h4>🚫 Duplicate identity = Account BLOCKED</h4><p class="small muted">If the <b style="color:#fff">same passport number, same CNIC / national ID, same identity document, or the exact same file (SHA-256 match)</b> appears on a second account, that second account is <b style="color:#FCA5A5">blocked directly and immediately</b> — it cannot verify, cannot apply, and cannot use any credit. This is an automatic block, not just a rejected document.</p></div>
+            <div class="panel"><h4>⚖️ What happens to a duplicate</h4><p class="small muted">• Account status: <b style="color:#FCA5A5">BLOCKED</b><br>• Verification: <b style="color:#fff">Rejected — never approved</b><br>• Free credit: <b style="color:#fff">None — $0 credit</b><br>• Applications &amp; credits: <b style="color:#fff">Paused / disabled</b><br>• Case: <b style="color:#fff">Flagged for Super Admin manual review</b><br>The first verified identity keeps its account and its one free application. Only the Super Admin can review and unblock a case after manual checking.</p></div>
+            <div class="panel"><h4>🔍 How duplicates are detected</h4><p class="small muted">SHA-256 exact-file hashing · renamed / recompressed file matching · perceptual similarity for document images · passport &amp; CNIC identifier matching using privacy-preserving keyed HMAC — raw ID numbers are never compared in plain text across accounts.</p></div>
+          </div>
+          <div class="result" style="margin-top:12px">ℹ️ Shared sponsor letters or common templates alone never trigger a block — only a matching <b>identity</b> (passport / CNIC / identity document / exact identity file) blocks the second account. Every blocked case is reviewed and decided by the Super Admin, not by an accusation from the system.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VAULT DETAIL -->
+<section id="vault">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>The Smart Document Vault</h2><p>AI document intelligence: OCR extraction, auto-classification, readability and expiry checks, cross-document consistency (names, dates, grades) and a completeness report for every opportunity. The AI never invents a qualification — if something is missing, it asks you.</p></div>
+    <div class="grid g3 reveal">
+      <div class="card vault-cat hoverable"><h3>🪪 Identity</h3><ul><li>Passport <span class="st ok">Verified</span></li><li>CNIC / National ID <span class="st ok">Verified</span></li><li>Passport-size photograph <span class="st ok">Verified</span></li></ul></div>
+      <div class="card vault-cat hoverable"><h3>🎓 Academic</h3><ul><li>Matric &amp; Intermediate certificates <span class="st ok">Verified</span></li><li>School &amp; university transcripts <span class="st ok">Verified</span></li><li>Enrolment certificate &amp; Student ID <span class="st ok">Verified</span></li><li>Degree certificates <span class="st warn">When issued</span></li></ul></div>
+      <div class="card vault-cat hoverable"><h3>🗣️ Language</h3><ul><li>IELTS / TOEFL / Duolingo <span class="st warn">If required</span></li><li>MOI / English proficiency <span class="st ok">Verified</span></li><li>Other language certificates <span class="st miss">Optional</span></li></ul></div>
+      <div class="card vault-cat hoverable"><h3>📝 Application Documents</h3><ul><li>CV / Resume <span class="st ok">Verified</span></li><li>SOP &amp; Personal statement <span class="st ok">Verified</span></li><li>Motivation &amp; Recommendation letters <span class="st ok">Verified</span></li><li>Experience / Research / Portfolio <span class="st warn">If applicable</span></li></ul></div>
+      <div class="card vault-cat hoverable"><h3>💰 Financial</h3><ul><li>Bank statements <span class="st ok">Verified</span></li><li>Sponsor letter <span class="st ok">Verified</span></li><li>Income certificate <span class="st ok">Verified</span></li></ul></div>
+      <div class="card vault-cat hoverable"><h3>📊 Document Statuses</h3><ul><li>Uploaded → Scanning → Processing</li><li>Verified · Needs correction</li><li>Expired · Rejected · Manual review</li><li>Full version &amp; access history kept</li></ul></div>
+    </div>
+    <div class="card reveal" style="margin-top:16px;border-color:#7F1D1D;background:#1A1016">
+      <h3>🚫 One identity, one account — a duplicate second account is BLOCKED</h3>
+      <p style="margin-top:6px">Every student has their <strong style="color:#fff">own separate account</strong>, and their data is saved <strong style="color:#fff">only inside that specific account</strong> — never shared with, copied to, or visible from any other account. If the same data — <strong style="color:#fff">same passport, same CNIC, same identity documents or the same file</strong> — is uploaded on a second account, that second account is <strong style="color:#FCA5A5">blocked directly</strong>: it is not verified, receives <strong style="color:#fff">no free application credit</strong>, cannot run applications, and the case is flagged for Super Admin manual review. The first verified identity is unaffected and keeps its account and its one free application. Identity matching uses SHA-256 file hashes and keyed-HMAC identifiers, so the check is strict without exposing anyone's ID numbers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Real opportunities, official sources</h2><p>Four flagship programmes students ask for most. Funding and eligibility summaries are from the official programmes; deadlines change every cycle, so Applyra re-checks the official portal before any application — and so should you. Click a card for details.</p></div>
+    <div class="grid g2 reveal" id="oppGrid"></div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section id="eligibility" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Try the Eligibility Checker</h2><p>An instant, in-page demo of how Applyra reasons — pick a programme and your profile, and see the verdict with reasons. Nothing you enter here is saved or sent anywhere.</p></div>
+    <div class="grid g2 reveal">
+      <div class="card">
+        <div style="display:grid;gap:14px">
+          <div><label for="elProg">Programme</label><select id="elProg"><option value="chevening">Chevening Scholarship — UK (Master's)</option><option value="erasmus">Erasmus Mundus Joint Masters — EU</option><option value="daad">DAAD — Germany (Master's / PhD)</option><option value="fulbright">Fulbright Foreign Student Program — USA</option></select></div>
+          <div><label for="elDegree">Highest completed degree</label><select id="elDegree"><option value="none">Still studying / no degree yet</option><option value="bachelor" selected>Bachelor's degree</option><option value="master">Master's degree</option></select></div>
+          <div><label>CGPA / equivalent: <b id="cgpaVal">3.40</b> / 4.0</label><input type="range" id="elCgpa" min="2" max="4" step="0.05" value="3.4"></div>
+          <div><label for="elLang">English proof</label><select id="elLang"><option value="none">None yet</option><option value="moi">MOI (English-medium certificate)</option><option value="ielts" selected>IELTS / TOEFL score available</option></select></div>
+          <div><label for="elDocs">Core documents in vault</label><select id="elDocs"><option value="partial">Some uploaded</option><option value="full" selected>Passport + transcripts + CV complete</option><option value="none">Not uploaded yet</option></select></div>
+          <button class="btn" id="eligBtn" onclick="checkEligibility(this)">Check my eligibility</button>
+        </div>
+      </div>
+      <div class="result" id="elResult"><b>Your result will appear here.</b><p class="muted" style="margin-top:6px">Applyra checks nationality, degree level, CGPA, graduation date, language proof, required documents and international-student eligibility — and explains every result. A mandatory unmet requirement blocks the application until it's fixed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspace" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>The AI Application Workspace</h2><p>When your application runs, this is what you see: checklist on the left, the Applyra-branded browser in the centre, and live AI activity on the right. Press “Simulate next step” to watch the stages advance — nothing here is a real submission.</p></div>
+    <div class="card reveal" style="margin-bottom:14px;border-color:rgba(139,92,246,.55);background:linear-gradient(150deg,#1D1836,#12101D)">
+      <h3>🔒 Your live screen is private — only you can watch it</h3>
+      <p style="margin-top:6px">Every student gets their <strong style="color:#fff">own separate, isolated screen share</strong> for their application. Your live browser session is created fresh for you alone, tied to your verified account, and shows only <strong style="color:#fff">your</strong> profile, documents and application. <strong style="color:#fff">No other student can ever see your screen</strong> — and you never see anyone else's. Sessions, cookies and screens are never shared or reused between students, and your private session closes the moment your application run ends.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <span class="pill">👤 1 student = 1 private session</span>
+        <span class="pill">🖥️ Screen visible only to you</span>
+        <span class="pill">🚫 No cross-student visibility — ever</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px" class="reveal">
+      <button class="btn red" id="stopBtn" onclick="confirmStop()">⛔ STOP AI NOW</button>
+      <button class="btn secondary" id="stepBtn" onclick="advanceWorkspace()">▶ Simulate next step</button>
+      <span class="pill" id="wsStatus">● Worker running · isolated session · approved domain only</span>
+      <span class="pill green">🔒 Private screen — only you can see this</span>
+    </div>
+    <div class="ws reveal">
+      <div class="panel">
+        <h4>✓ Application Checklist</h4>
+        <div id="wsTasks">
+          <div class="task done"><i>✓</i> Eligibility checked</div>
+          <div class="task done"><i>✓</i> Documents verified (6/6)</div>
+          <div class="task done"><i>✓</i> Authorised by you</div>
+          <div class="task done"><i>✓</i> Payment / free credit verified</div>
+          <div class="task run" data-task><i>◐</i> Form completion — in progress</div>
+          <div class="task" data-task><i>○</i> Document upload to portal</div>
+          <div class="task" data-task><i>○</i> Your declaration confirmation</div>
+          <div class="task" data-task><i>○</i> Submission &amp; confirmation</div>
+        </div>
+        <h4 style="margin-top:16px">Required Documents</h4>
+        <p class="small muted">Passport · Transcript · CV · SOP · Recommendation ×2 — all taken from your vault, nothing to re-upload.</p>
+        <div id="approvalBox"></div>
+      </div>
+      <div class="browser" aria-label="Portal preview">
+        <div class="browser-bar"><span>● ● ●</span><span class="url">🔒 Official university portal — approved domain</span><span id="browserPct" style="font-weight:700;color:#7C3AED">62%</span></div>
+        <div class="bar-track" style="margin:0;border-radius:0"><div class="bar-fill" id="browserBar" style="width:62%"></div></div>
+        <div class="browser-body">
+          <h4>Online Application — Personal Details</h4>
+          <p style="font-size:12px;color:#666;margin:0 0 14px">Filled by Applyra AI from your verified profile. Check every field — you confirm before submission.</p>
+          <div class="frow"><label>Legal full name</label><div class="field filled">Filled from your verified profile ✓</div></div>
+          <div class="frow"><label>Verified email (must match your Applyra email)</label><div class="field filled">Your verified Applyra email ✓</div></div>
+          <div class="frow"><label>Degree &amp; CGPA</label><div class="field filled">Filled from your transcript ✓</div></div>
+          <div class="frow"><label>Documents</label><div class="field" id="docField">Uploading from your Applyra vault…</div></div>
+          <p style="font-size:12px;color:#888">If this portal shows a CAPTCHA, OTP or MFA step, the AI pauses and asks <b>you</b> to complete it. It is never bypassed.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>🤖 AI Activity <span class="ai-status"><i></i><span id="wsAiState">Working in browser</span></span></h4>
+        <div class="log" id="wsLog">
+          <div><span>✓</span> Opened approved portal in isolated session</div>
+          <div><span>✓</span> Signed in with your verified email</div>
+          <div><span>✓</span> Personal &amp; academic sections completed</div>
+          <div><span>◐</span> Uploading vault documents…</div>
+        </div>
+        <h4 style="margin-top:16px">Application Details</h4>
+        <p class="small muted">Destination: official portal URL shown at authorisation<br>Applyra fee: Free credit / $9.99<br>Authorisation: this application only · revocable anytime before submission</p>
+      </div>
+    </div>
+    <div class="stages reveal" id="wsStages">
+      <div class="stage done">1<b>Eligibility ✓</b></div><div class="stage done">2<b>Documents ✓</b></div><div class="stage done">3<b>Authorisation ✓</b></div><div class="stage done">4<b>Payment check ✓</b></div><div class="stage on">5<b>Browser session</b></div>
+      <div class="stage on">6<b>Form filling</b></div><div class="stage">7<b>Doc upload</b></div><div class="stage">8<b>Your confirmation</b></div><div class="stage">9<b>Submission</b></div><div class="stage">10<b>Confirmation</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding-top:6px">
+  <div class="wrap">
+    <div class="price-hero reveal">
+      <h2>Simple, honest pricing</h2>
+      <p class="muted" style="margin-top:10px">No subscription. No hidden charges. Your account, documents and history are never locked — only new applications need credit.</p>
+    </div>
+    <div class="grid g2 reveal" style="max-width:880px;margin:0 auto">
+      <div class="card price-card featured hoverable">
+        <span class="pill green">🎁 First application</span>
+        <div class="price-big" style="margin-top:12px">FREE</div>
+        <p>One eligible application, completely free.</p>
+        <ul>
+          <li><i>✓</i> Once per <b>&nbsp;verified identity&nbsp;</b> — not per email account</li>
+          <li><i>✓</i> Full AI application on the official portal</li>
+          <li><i>✓</i> Eligibility check + document verification included</li>
+          <li><i>✓</i> Live workspace &amp; confirmation tracking</li>
+          <li><i>✓</i> Duplicate second accounts are blocked directly and get no free credit — see identity rule</li>
+        </ul>
+        <a class="btn" style="width:100%" href="#dashboard">Claim free application</a>
+      </div>
+      <div class="card price-card hoverable">
+        <span class="pill">Every application after that</span>
+        <div class="price-big" style="margin-top:12px">$9.99</div>
+        <p>Per application. University portal fees (if any) are separate and always shown before authorisation.</p>
+        <ul>
+          <li><i>✓</i> Pay only when you authorise a new application</li>
+          <li><i>✓</i> Secure hosted checkout — cards &amp; local methods where supported</li>
+          <li><i>✓</i> Failed application? Retry of the same application is not charged again without a new paid authorisation</li>
+          <li><i>✓</i> Receipts &amp; full payment history in your dashboard</li>
+        </ul>
+        <a class="btn secondary" style="width:100%" href="#dashboard">Start an application</a>
+      </div>
+    </div>
+    <div class="card reveal" style="max-width:880px;margin:16px auto 0">
+      <h3>🧮 Application Cost Calculator</h3>
+      <p class="small muted">See exactly what you'll pay — try it:</p>
+      <div style="display:grid;gap:12px;margin-top:12px">
+        <div><label>Total applications you plan: <b id="calcNVal">3</b></label><input type="range" id="calcN" min="1" max="10" value="3"></div>
+        <div class="calc-out" id="calcOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY + FEATURES -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Built for trust</h2><p>Security and honesty rules are part of the product, not fine print.</p></div>
+    <div class="grid g3 reveal">
+      <div class="card hoverable"><span class="icon">🔐</span><h3>Private by design</h3><p>Encrypted document storage, short-lived signed access, strict per-student isolation, audit logs for every document access, and data export &amp; deletion controls in your settings.</p></div>
+      <div class="card hoverable"><span class="icon">✉️</span><h3>Verified-email rule</h3><p>Applications are only ever made with your verified Applyra email. If a portal demands a different email, the application is blocked and you're asked to fix the account — never silently swapped.</p></div>
+      <div class="card hoverable"><span class="icon">🚦</span><h3>Compliance, always</h3><p>No CAPTCHA, OTP or MFA bypass. No anti-bot evasion. Navigation restricted to approved domains. The AI pauses and asks for your help whenever a portal requires you personally.</p></div>
+      <div class="card hoverable"><span class="icon">🧾</span><h3>Truthful AI only</h3><p>The SOP &amp; CV assistant works only from facts you provide. It never invents achievements, experience or finances — and flags when a certified translation is officially required.</p></div>
+      <div class="card hoverable"><span class="icon">🛑</span><h3>You're in control</h3><p>Per-application authorisation with full details (URL, fees, documents, data), revocable before submission — plus the emergency STOP AI NOW control in every live workspace.</p></div>
+      <div class="card hoverable"><span class="icon">👑</span><h3>One Super Admin</h3><p>Platform oversight sits with a single Super Admin (the owner) behind MFA — students, document verification, duplicate-identity cases, payments, approved portals, AI tasks and audit logs. No public admin registration, ever.</p></div>
+    </div>
+    <div class="grid g4 reveal" style="margin-top:16px">
+      <div class="card hoverable"><h3>Phase 1 — Foundation</h3><p>Auth &amp; email verification, onboarding, profiles, secure vault, student + Super Admin dashboards.</p></div>
+      <div class="card hoverable"><h3>Phase 2 — Document AI</h3><p>OCR, classification, extraction, validation, duplicate detection and eligibility checking.</p></div>
+      <div class="card hoverable"><h3>Phase 3 — Automation</h3><p>Approved portals, authorisation system, isolated browser workers, confirmation capture, emergency stop.</p></div>
+      <div class="card hoverable"><h3>Phase 4 — Payments</h3><p>Free identity credit, $9.99 per application, international pricing, receipts and refunds.</p></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Also included: Deadline Tracker · Document Expiry Alerts · Application Quality Checker · Smart Notifications · Application Audit Trail · Device &amp; Session Security · Privacy Controls · Support Center.</p>
+  </div>
+</section>
+
+<!-- COMPLETION + FAQ -->
+<section id="faq" style="padding-top:6px">
+  <div class="wrap">
+    <div class="card reveal" style="text-align:center;padding:34px 22px;margin-bottom:34px;background:linear-gradient(150deg,#1D1836,#12101D)">
+      <div style="font-size:34px">🎉</div>
+      <h2 style="font-size:28px;margin-top:8px">“Your application has been submitted.”</h2>
+      <p class="muted" style="max-width:560px;margin:10px auto 0">That's the screen you get only when the official portal itself confirms — with the university name, confirmation reference, submission date and receipt saved in your application history.</p>
+    </div>
+    <div class="sec-head reveal"><h2>Questions, answered</h2></div>
+    <div class="reveal">
+    <details><summary>Is my first application really free? <span class="plus">+</span></summary><p>Yes — one eligible application is free per verified student identity. After that, each application is $9.99. There is no subscription, and your profile, documents, history and support stay accessible regardless.</p></details>
+    <details><summary>Why $9.99 and not a monthly plan? <span class="plus">+</span></summary><p>Students apply in bursts around deadlines. Pay-per-application means you only pay when Applyra actually runs an application for you — nothing in between.</p></details>
+    <details><summary>What if I make a second account with the same documents? <span class="plus">+</span></summary><p>That second account is <b>blocked directly</b>. Applyra checks passport/CNIC numbers, identity documents and exact file hashes (SHA-256). If the same identity or the same data appears on a second account, that account is blocked immediately — it is not verified, gets no free credit, cannot run applications, and the case goes to the Super Admin for manual review. Your first verified account is unaffected, and your data stays saved only inside your own account. This protects both the free-credit rule and every student's data isolation.</p></details>
+    <details><summary>Do I upload my documents again on each university portal? <span class="plus">+</span></summary><p>No — that's the whole point of Applyra. You upload once to your vault; the AI worker uploads those same verified documents to each portal inside the applications you authorise.</p></details>
+    <details><summary>Can the AI submit without asking me? <span class="plus">+</span></summary><p>Never. Every application needs your explicit authorisation for that specific university/scholarship, showing the destination URL, fees, documents and data. Legal declarations that require you personally are always confirmed by you directly.</p></details>
+    <details><summary>What happens when a portal shows CAPTCHA or OTP? <span class="plus">+</span></summary><p>The AI pauses and asks you to complete that step yourself. Applyra never bypasses CAPTCHA, OTP, MFA or any portal security — and only works on approved portals within their permitted methods.</p></details>
+    <details><summary>Are the scholarship deadlines on this page final? <span class="plus">+</span></summary><p>No — deadlines change each cycle. The programme cards link to the official websites (Chevening, Erasmus+, DAAD, Fulbright), and Applyra re-verifies the live deadline and criteria on the official portal before starting any application.</p></details>
+    <details><summary>Who can see my documents? <span class="plus">+</span></summary><p>Only you. Your vault is isolated to your account; documents are shared only with a portal, only inside an application you authorised. Sensitive admin access is limited, MFA-protected and audit-logged.</p></details>
+    <details><summary>Can another student see my live application screen? <span class="plus">+</span></summary><p>Never. Every student gets their own separate, isolated screen share: your live browser session is created only for you, tied to your verified account, and shows only your own profile, documents and application progress. No other student can view your screen, your information or your session — and you can't see theirs. Sessions and cookies are never shared or reused between students, and your private session closes when your application run ends.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="site-footer">
+  <div class="footer-accent" aria-hidden="true"></div>
+  <div class="wrap footer-inner">
+    <div class="foot-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark">A</span><span>Applyra<small>Your Applications. Our AI. Your Future.</small></span></a>
+        <p class="footer-brand-desc">Applyra is an AI-powered platform designed to simplify university and scholarship applications.</p>
+        <p class="footer-brand-tag">Upload once &middot; Apply everywhere</p>
+        <div class="footer-badges" aria-label="Applyra highlights">
+          <span>First application FREE</span>
+          <span>Then $9.99 / application</span>
+          <span>Official portals only</span>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a class="footer-link" href="#how"><span class="arr" aria-hidden="true">&rarr;</span>About Us</a></li>
+          <li><a class="footer-link" href="#how"><span class="arr" aria-hidden="true">&rarr;</span>How It Works</a></li>
+          <li><a class="footer-link" href="#pricing"><span class="arr" aria-hidden="true">&rarr;</span>Pricing</a></li>
+          <li><a class="footer-link" href="#faq"><span class="arr" aria-hidden="true">&rarr;</span>Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <h4>Legal</h4>
+        <ul>
+          <li><a class="footer-link" href="#disclaimers"><span class="arr" aria-hidden="true">&rarr;</span>Terms of Service</a></li>
+          <li><a class="footer-link" href="#disclaimers"><span class="arr" aria-hidden="true">&rarr;</span>Privacy Policy</a></li>
+          <li><a class="footer-link" href="#disclaimers"><span class="arr" aria-hidden="true">&rarr;</span>Cookie Policy</a></li>
+          <li><a class="footer-link" href="#disclaimers"><span class="arr" aria-hidden="true">&rarr;</span>Refund Policy</a></li>
+          <li><a class="footer-link" href="#disclaimers"><span class="arr" aria-hidden="true">&rarr;</span>Disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-disclaimers" id="disclaimers">
+      <article class="disclaimer-card">
+        <h5>Important Disclaimer</h5>
+        <p>Applyra is an independent application assistance platform and is not affiliated with, endorsed by, or officially connected to any university, scholarship provider, or government institution unless explicitly stated. Admission and scholarship decisions are made solely by the respective institutions.</p>
+      </article>
+      <article class="disclaimer-card">
+        <h5>AI &amp; Application Disclaimer</h5>
+        <p>AI-assisted application services are subject to document verification, student authorization, and the destination institution&rsquo;s policies. Application submission does not guarantee admission, scholarship awards, or funding.</p>
+      </article>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-credit">
+      <p class="footer-credit-label">Created &amp; Developed by</p>
+      <p class="footer-credit-name"><em>Bilal Faisal</em></p>
+      <div class="footer-credit-line" aria-hidden="true"></div>
+      <p class="footer-copy">&copy; 2026 Applyra. All Rights Reserved.</p>
+      <p class="footer-copy-sub">&copy; 2026 Applyra. All intellectual property rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile bottom nav -->
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button class="active" data-view="overview" onclick="mobileNav(this,'overview')"><span>🏠</span>Home</button>
+  <button data-view="docs" onclick="mobileNav(this,'docs')"><span>📁</span>Vault</button>
+  <button data-view="schol" onclick="mobileNav(this,'schol')"><span>🎓</span>Find</button>
+  <button data-view="apps" onclick="mobileNav(this,'apps')"><span>📨</span>Apps</button>
+  <button data-view="notif" onclick="mobileNav(this,'notif')"><span>🔔</span>Alerts</button>
+</nav>
+
+<!-- opportunity modal -->
+<div class="modal-back" id="oppModal" role="dialog" aria-modal="true" aria-label="Opportunity details">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 id="mTitle">Opportunity</h3><button class="icon-btn" onclick="closeModal('oppModal')" aria-label="Close">✕</button></div>
+    <p class="small muted" id="mOrg"></p>
+    <div id="mBody" style="display:grid;gap:9px;margin-top:14px;font-size:14px"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn secondary sm" id="mLink" href="#" target="_blank" rel="noopener">Official website ↗</a>
+      <button class="btn sm" onclick="closeModal('oppModal');document.getElementById('eligibility').scrollIntoView({behavior:'smooth'})">Check eligibility first</button>
+      <button class="btn sm" id="mApply">Apply with Applyra</button>
+    </div>
+  </div>
+</div>
+
+<!-- create account / sign in modal -->
+<div class="modal-back" id="authModal" role="dialog" aria-modal="true" aria-label="Create your Applyra account">
+  <div class="modal" style="max-width:460px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h3 id="authTitle">Create your account</h3><p class="small muted" id="authSub">One student, one account. Your data is saved only in your own account.</p></div>
+      <button class="icon-btn" onclick="closeModal('authModal')" aria-label="Close">✕</button>
+    </div>
+    <div id="authSignup">
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="field"><label for="suName">Full name</label><input type="text" id="suName" name="name" autocomplete="name" placeholder="Your full name" required></div>
+        <div class="field"><label for="suEmail">Email address</label><input type="email" id="suEmail" name="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="suPass">Password</label><input type="password" id="suPass" name="password" autocomplete="new-password" placeholder="Create a strong password" required></div>
+        <div class="field"><label for="suPass2">Confirm password</label><input type="password" id="suPass2" name="password2" autocomplete="new-password" placeholder="Repeat your password" required></div>
+        <p class="tiny muted" id="signupError" role="alert" style="display:none;color:#FCA5A5"></p>
+        <button class="btn" type="submit" style="width:100%">Create Account — Sign Up Free</button>
+      </form>
+      <div class="auth-benefits">
+        <span><i>✓</i> First eligible application FREE — then $9.99 per application</span>
+        <span><i>✓</i> Verify your email to activate your secure document vault</span>
+        <span><i>✓</i> If the same identity data is used on a second account, that second account is blocked directly</span>
+      </div>
+      <p class="tiny muted" style="margin-top:12px;text-align:center">Public preview — this form shows the sign-up steps. In the live app your account is created securely and your details are saved only in your account.</p>
+      <p class="auth-switch">Already have an account? <button type="button" onclick="openAuth('signin')">Sign in</button></p>
+    </div>
+    <div id="authSignin" style="display:none">
+      <form class="auth-form" id="signinForm" novalidate>
+        <div class="field"><label for="siEmail">Email address</label><input type="email" id="siEmail" name="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="siPass">Password</label><input type="password" id="siPass" name="password" autocomplete="current-password" placeholder="Your password" required></div>
+        <p class="tiny muted" id="signinError" role="alert" style="display:none;color:#FCA5A5"></p>
+        <button class="btn" type="submit" style="width:100%">Sign In</button>
+      </form>
+      <p class="tiny muted" style="margin-top:12px;text-align:center">Public preview — sign-in is shown for illustration. Use your own account in the live app to access your dashboard, vault and applications.</p>
+      <p class="auth-switch">New to Applyra? <button type="button" onclick="openAuth('signup')">Create Account — Sign Up</button></p>
+    </div>
+    <div id="authDone" style="display:none;text-align:center;padding:10px 0 4px">
+      <div style="font-size:38px;margin-bottom:8px">✅</div>
+      <h3 style="margin-bottom:8px" id="authDoneTitle">Check your email to verify</h3>
+      <p class="small muted" id="authDoneText">We’ve shown the next step: verify your email, complete your profile, then upload your documents once to your vault. Your first eligible application is FREE.</p>
+      <button class="btn" style="margin-top:16px;width:100%" onclick="closeModal('authModal');document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Go to student dashboard →</button>
+    </div>
+  </div>
+</div>
+
+<!-- stop confirm modal -->
+<div class="modal-back" id="stopModal" role="dialog" aria-modal="true" aria-label="Confirm stop">
+  <div class="modal" style="max-width:420px">
+    <h3>⛔ Stop the AI worker?</h3>
+    <p class="muted small">The isolated browser session pauses instantly. Nothing further will be filled, uploaded or submitted. You can resume anytime.</p>
+    <div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap">
+      <button class="btn red sm" onclick="doStop()">Yes, stop AI now</button>
+      <button class="btn secondary sm" onclick="closeModal('stopModal')">Keep running</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var OPPS=[
+ {name:"Chevening Scholarship",org:"UK Government · United Kingdom",level:"Master's · 1 year",funding:"Fully funded — tuition, flights & monthly stipend",lang:"University offer required; English per university",docs:"Passport · Degree · Transcripts · References",url:"https://www.chevening.org/scholarships/",note:"For emerging leaders from eligible countries. Apply via the official Chevening online system for your country."},
+ {name:"Erasmus Mundus Joint Masters",org:"European Union · Multiple EU countries",level:"Master's · 1–2 years",funding:"Full scholarships for top-ranked students — participation costs + monthly allowance",lang:"Per programme (usually English-taught)",docs:"Degree · Transcripts · CV · Motivation letter · Language proof",url:"https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",note:"Study at universities in at least two countries. Most programmes take applications October–January; you apply to each programme directly."},
+ {name:"DAAD Scholarships",org:"German Academic Exchange Service · Germany",level:"Master's & PhD",funding:"Monthly payments (e.g. €992 students / €1,300 doctoral, per DAAD) + travel allowance",lang:"Per programme — many English-taught programmes",docs:"Degree · Transcripts · CV · Motivation · References",url:"https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/",note:"World's largest funding organisation of its kind. Deadlines are programme-specific and updated annually — check the DAAD database."},
+ {name:"Fulbright Foreign Student Program",org:"U.S. Department of State · USA",level:"Master's & PhD",funding:"Grant incl. tuition support, living allowance, J-1 visa sponsorship & health benefit",lang:"English fluency — TOEFL/IELTS guidance per country (e.g. IELTS 6.5 recommended)",docs:"Bachelor's degree equivalent · Transcripts · Essays · References",url:"https://exchanges.state.gov/non-us/program/fulbright-foreign-student-program",note:"~4,000 grants a year across 160+ countries, administered by binational commissions / U.S. Embassies. Rules vary by country of citizenship."}
+];
+function oppCard(o,i){
+ return '<article class="card opp hoverable" tabindex="0" role="button" aria-label="View details for '+o.name+'" onclick="openOpp('+i+')" onkeydown="if(event.key===\'Enter\')openOpp('+i+')"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3>'+o.name+'</h3><span class="pill">Official ↗</span></div>'
+ +'<p>'+o.org+'</p><div class="meta"><span class="pill">'+o.level+'</span></div>'
+ +'<p><b style="color:#fff">Funding:</b> '+o.funding+'</p>'
+ +'<p><b style="color:#fff">Language:</b> '+o.lang+'</p>'
+ +'<p><b style="color:#fff">Typical documents:</b> '+o.docs+'</p>'
+ +'<p>'+o.note+'</p>'
+ +'<div class="foot"><a class="btn sm secondary" href="'+o.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Official website ↗</a><button class="btn sm" onclick="event.stopPropagation();openOpp('+i+')">Details &amp; Apply →</button></div></article>';
+}
+document.getElementById('oppGrid').innerHTML=OPPS.map(oppCard).join('');
+document.getElementById('scholGrid').innerHTML=OPPS.map(oppCard).join('');
+
+function openOpp(i){
+ var o=OPPS[i];
+ document.getElementById('mTitle').textContent=o.name;
+ document.getElementById('mOrg').textContent=o.org+' · '+o.level;
+ document.getElementById('mBody').innerHTML=
+  '<p><b>Funding:</b> <span class="muted">'+o.funding+'</span></p>'
+ +'<p><b>Language:</b> <span class="muted">'+o.lang+'</span></p>'
+ +'<p><b>Typical documents:</b> <span class="muted">'+o.docs+'</span></p>'
+ +'<p class="muted">'+o.note+'</p>'
+ +'<p class="muted">Before applying, Applyra runs an eligibility check against your verified profile, then shows you the destination URL, fees and documents for your explicit authorisation. First eligible application is <b style="color:#fff">FREE</b>; after that <b style="color:#fff">$9.99</b>.</p>';
+ document.getElementById('mLink').href=o.url;
+ document.getElementById('mApply').onclick=function(){closeModal('oppModal');switchView('apps');showToast('Eligibility check first — then authorise this application. Nothing is submitted without your approval.');};
+ document.getElementById('oppModal').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openAuth(mode){
+ var isSignup=mode!=='signin';
+ document.getElementById('authTitle').textContent=isSignup?'Create your account':'Welcome back — Sign in';
+ document.getElementById('authSub').textContent=isSignup?'One student, one account. Your data is saved only in your own account.':'Sign in to your own student account to see your dashboard, vault and applications.';
+ document.getElementById('authSignup').style.display=isSignup?'block':'none';
+ document.getElementById('authSignin').style.display=isSignup?'none':'block';
+ document.getElementById('authDone').style.display='none';
+ document.getElementById('authModal').classList.add('open');
+ setTimeout(function(){var f=document.getElementById(isSignup?'suName':'siEmail');if(f)f.focus();},60);
+}
+document.getElementById('signupForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim(),p1=document.getElementById('suPass').value,p2=document.getElementById('suPass2').value,err=document.getElementById('signupError');
+ function fail(msg){err.textContent=msg;err.style.display='block';}
+ if(!name){fail('Please enter your full name.');return}
+ if(!email||email.indexOf('@')<1||email.indexOf('.')<0){fail('Please enter a valid email address.');return}
+ if(!p1||p1.length<8){fail('Password must be at least 8 characters.');return}
+ if(p1!==p2){fail('Passwords do not match — please check and try again.');return}
+ err.style.display='none';
+ document.getElementById('authSignup').style.display='none';
+ document.getElementById('authSignin').style.display='none';
+ document.getElementById('authDoneTitle').textContent='Account steps complete, '+name.split(' ')[0]+' — verify your email';
+ document.getElementById('authDoneText').textContent='Next: verify '+email+', complete your profile, then upload your documents once to your vault. Your data stays only in your account, and your first eligible application is FREE.';
+ document.getElementById('authDone').style.display='block';
+ showToast('Sign-up started — verify your email to activate your account.');
+});
+document.getElementById('signinForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var email=document.getElementById('siEmail').value.trim(),pass=document.getElementById('siPass').value,err=document.getElementById('signinError');
+ if(!email||email.indexOf('@')<1){err.textContent='Please enter the email you signed up with.';err.style.display='block';return}
+ if(!pass){err.textContent='Please enter your password.';err.style.display='block';return}
+ err.style.display='none';
+ closeModal('authModal');
+ document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+ showToast('Welcome back, Student — this preview shows your dashboard below.');
+});
+document.querySelectorAll('.modal-back').forEach(function(b){b.addEventListener('click',function(e){if(e.target===b)b.classList.remove('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal-back.open').forEach(function(b){b.classList.remove('open')});closeMenus();}});
+
+/* view switching with brief skeleton flash */
+var skeletonTimer;
+function switchView(name){
+ document.querySelectorAll('.side button[data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===name)});
+ document.querySelectorAll('.bottom-nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===name)});
+ document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+name)});
+ var sb=document.getElementById('sidebar'); if(window.innerWidth<=1020) sb.classList.remove('open');
+ animateBars();
+}
+document.querySelectorAll('.side button[data-view]').forEach(function(b){b.addEventListener('click',function(){switchView(b.getAttribute('data-view'))})});
+function mobileNav(btn,name){switchView(name);document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})}
+
+/* sidebar collapse / mobile drawer */
+document.getElementById('collapseBtn').addEventListener('click',function(){
+ if(window.innerWidth<=1020){document.getElementById('sidebar').classList.toggle('open')}
+ else{document.getElementById('shell').classList.toggle('collapsed')}
+});
+
+/* dropdown menus */
+function toggleMenu(id){
+ var m=document.getElementById(id),was=m.classList.contains('open');
+ closeMenus(); if(!was)m.classList.add('open');
+}
+function closeMenus(){document.querySelectorAll('.menu.open').forEach(function(m){m.classList.remove('open')})}
+document.getElementById('bellBtn').addEventListener('click',function(e){e.stopPropagation();toggleMenu('bellMenu')});
+document.getElementById('profileBtn').addEventListener('click',function(e){e.stopPropagation();toggleMenu('profileMenu')});
+document.addEventListener('click',function(e){if(!e.target.closest('.dropdown'))closeMenus()});
+function markAllRead(){
+ ['bellBadge','notifBadge'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none'});
+ closeMenus(); showToast('All notifications marked as read.');
+}
+
+/* top search -> filters scholarship view */
+document.getElementById('topSearch').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){switchView('schol');showToast('Showing scholarship matches — tap a card for official details.');}
+});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('topSearch').focus();document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});}
+});
+
+/* toast */
+var toastTimer;
+function showToast(msg){
+ var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3600);
+}
+
+/* scroll reveal */
+var revealIO=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){revealIO.observe(el)});
+
+/* animated counters + donut + bars */
+var counted=false;
+function animateStats(){
+ if(counted)return; counted=true;
+ document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=parseInt(el.getAttribute('data-count'),10),start=null;
+  function tick(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+ });
+ var donut=document.getElementById('donut'),pct=document.getElementById('donutPct'),d0=null;
+ function dtick(ts){if(!d0)d0=ts;var p=Math.min(1,(ts-d0)/1200);var v=Math.round(100*(1-Math.pow(1-p,3)));pct.textContent=v+'%';donut.style.background='conic-gradient(var(--green) 0deg, var(--green) '+(v*3.6)+'deg, var(--bg2) '+(v*3.6)+'deg)';if(p<1)requestAnimationFrame(dtick)}
+ requestAnimationFrame(dtick);
+ animateBars();
+}
+function animateBars(){document.querySelectorAll('.bar-fill[data-bar]').forEach(function(b){b.style.width=b.getAttribute('data-bar')+'%'})}
+var statIO=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animateStats();statIO.disconnect()}})},{threshold:.25});
+statIO.observe(document.getElementById('statGrid'));
+
+/* ---------- AI assistant ---------- */
+var chatlog=document.getElementById('chatlog');
+var aiState=document.getElementById('aiStateText');
+function setAIState(s){aiState.textContent=s}
+function addMsg(html,me){
+ var d=document.createElement('div');d.className='msg '+(me?'me':'ai');d.innerHTML=html;chatlog.appendChild(d);chatlog.scrollTop=chatlog.scrollHeight;return d;
+}
+function aiReply(userText){
+ var lower=(userText||'').toLowerCase(),reply,stateSeq;
+ if(lower.indexOf('scholar')>-1||lower.indexOf('find')>-1){
+  stateSeq=['Thinking…','Searching opportunities…','Completed'];
+  reply='Here are strong matches from official programmes: <b>Chevening (UK)</b>, <b>Erasmus Mundus (EU)</b>, <b>DAAD (Germany)</b> and <b>Fulbright (USA)</b>. I\'ve opened the Find Scholarships view for you — every card links to its official website.';
+  setTimeout(function(){switchView('schol')},1400);
+ }else if(lower.indexOf('eligib')>-1){
+  stateSeq=['Thinking…','Checking your profile…','Completed'];
+  reply='Based on your verified profile and 100% verified vault, you look <b>potentially eligible</b> for Master\'s-level funded programmes. For an exact verdict with reasons, run the Eligibility Checker below the dashboard — it compares degree, CGPA, language proof and documents.';
+ }else if(lower.indexOf('document')>-1||lower.indexOf('upload')>-1||lower.indexOf('review')>-1){
+  stateSeq=['Thinking…','Processing documents…','Completed'];
+  reply='Your vault is at <b>100% verified</b> ✅ — Identity, Academic, Language and Financial documents all check out and are cross-matched. Drop any new file in My Documents and I\'ll scan, classify and verify it step by step.';
+  setTimeout(function(){switchView('docs')},1400);
+ }else if(lower.indexOf('application')>-1||lower.indexOf('start')>-1||lower.indexOf('apply')>-1){
+  stateSeq=['Thinking…','Preparing application…','Waiting for student'];
+  reply='I can start an application — but only with your <b>explicit authorisation for that exact programme</b>. Pick one in Find Scholarships, review the destination URL, fees and documents, then authorise. Your first eligible application is <b>FREE</b>; after that it\'s <b>$9.99</b>. I never submit anything on my own.';
+ }else if(lower.indexOf('price')>-1||lower.indexOf('cost')>-1||lower.indexOf('9.99')>-1){
+  stateSeq=['Thinking…','Completed'];
+  reply='Simple pricing: your <b>first eligible application is FREE</b> (once per verified identity), then <b>$9.99 per application</b>. No subscription, and your account is never locked.';
+ }else{
+  stateSeq=['Thinking…','Completed'];
+  reply='Got it. I can <b>find scholarships</b>, <b>check your eligibility</b>, <b>review your documents</b>, or <b>start an application</b> with your authorisation. Try one of the quick actions above — I only ever use your own verified data.';
+ }
+ var i=0; setAIState(stateSeq[0]);
+ var typing=addMsg('<span class="typing"><span></span><span></span><span></span></span>',false);
+ var iv=setInterval(function(){
+  i++;
+  if(i<stateSeq.length){setAIState(stateSeq[i]);}
+  if(i>=stateSeq.length-1){
+   clearInterval(iv);
+   setTimeout(function(){typing.innerHTML=reply;chatlog.scrollTop=chatlog.scrollHeight;if(stateSeq[stateSeq.length-1]==='Waiting for student'){setAIState('Waiting for student — your authorisation needed')}else{setTimeout(function(){setAIState('Idle — ready to help')},1600)}},450);
+  }
+ },700);
+}
+function askAI(text){
+ addMsg(text,true); aiReply(text);
+}
+function sendChat(){
+ var inp=document.getElementById('chatText'),v=inp.value.trim(); if(!v)return;
+ inp.value=''; addMsg(v.replace(/</g,'&lt;'),true); aiReply(v);
+}
+document.getElementById('chatSend').addEventListener('click',sendChat);
+document.getElementById('chatText').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
+document.getElementById('attachBtn').addEventListener('click',function(){document.getElementById('attachInput').click()});
+document.getElementById('attachInput').addEventListener('change',function(){
+ if(this.files&&this.files[0]){
+  document.getElementById('attachNote').textContent='Attached: '+this.files[0].name+' — sending to vault scan…';
+  addMsg('📎 Attached <b>'+this.files[0].name.replace(/</g,'&lt;')+'</b>',true);
+  switchView('docs'); runUpload(this.files[0]);
+  this.value='';
+ }
+});
+
+/* ---------- vault upload pipeline ---------- */
+var dz=document.getElementById('dropzone'),vInput=document.getElementById('vaultInput');
+dz.addEventListener('click',function(){vInput.click()});
+dz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vInput.click()}});
+['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag')})});
+['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag')})});
+dz.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)runUpload(f)});
+vInput.addEventListener('change',function(){if(this.files&&this.files[0])runUpload(this.files[0]);this.value=''});
+
+var uploadBusy=false;
+function classify(name){
+ var n=name.toLowerCase();
+ if(n.indexOf('passport')>-1||n.indexOf('cnic')>-1||n.indexOf('id')>-1)return'Identity';
+ if(n.indexOf('transcript')>-1||n.indexOf('certificate')>-1||n.indexOf('degree')>-1||n.indexOf('matric')>-1)return'Academic';
+ if(n.indexOf('ielts')>-1||n.indexOf('toefl')>-1||n.indexOf('moi')>-1||n.indexOf('english')>-1)return'Language';
+ if(n.indexOf('bank')>-1||n.indexOf('sponsor')>-1||n.indexOf('income')>-1)return'Financial';
+ if(n.indexOf('cv')>-1||n.indexOf('sop')>-1||n.indexOf('resume')>-1||n.indexOf('letter')>-1)return'Application';
+ return'Application';
+}
+function runUpload(file){
+ if(uploadBusy){showToast('Please wait — the current document is still being verified.');return}
+ uploadBusy=true; setAIState('Processing documents…');
+ var box=document.getElementById('scanbox'),bar=document.getElementById('scanBar'),msg=document.getElementById('scanMsg');
+ var steps=document.querySelectorAll('#pipe span');
+ var valid=/\.(pdf|jpe?g|png|docx?)$/i.test(file.name);
+ document.getElementById('scanFile').textContent='📄 '+file.name+' · '+(file.size?(file.size/1024).toFixed(0)+' KB':'');
+ box.classList.add('on'); document.getElementById('scanline').style.display='block';
+ steps.forEach(function(s){s.className=''});
+ bar.style.width='4%';
+ var stages=[
+  {p:22,t:'Uploading securely to your private vault…'},
+  {p:45,t:'Scanning — checking readability, pages and file integrity…'},
+  {p:68,t:'AI Reading — extracting details and classifying as '+classify(file.name)+' document…'},
+  {p:88,t:'Verification — cross-checking name, dates and details against your profile…'},
+  {p:100,t:''}
+ ];
+ var i=0;
+ function next(){
+  if(i>0){steps[i-1].className='done'}
+  if(i>=stages.length){
+   document.getElementById('scanline').style.display='none';
+   if(valid){
+    steps[4].className='done';
+    msg.innerHTML='✅ <b style="color:#86EFAC">Verified!</b> Classified as <b style="color:#fff">'+classify(file.name)+'</b> and saved to your vault. Original file kept unchanged.';
+    var h=document.createElement('div');h.className='history-item';
+    h.innerHTML='<span>📄</span><div style="flex:1"><b>'+file.name.replace(/</g,'&lt;')+'</b><span class="muted small" style="display:block">'+classify(file.name)+' · Just now · extracted &amp; cross-checked</span></div><span class="st ok pop">Verified</span>';
+    var list=document.getElementById('historyList'); list.insertBefore(h,list.firstChild);
+    showToast('Document verified and added to your vault ✅');
+   }else{
+    steps[4].className=''; msg.innerHTML='⚠️ <b style="color:#FCD34D">Unsupported file type.</b> Please upload a PDF, JPG, PNG, DOC or DOCX file — this file was not saved.';
+    showToast('That file type is not supported — please use PDF, JPG, PNG or DOC.');
+   }
+   setAIState('Completed'); setTimeout(function(){setAIState('Idle — ready to help')},1800);
+   uploadBusy=false; return;
+  }
+  steps[i].className='on'; bar.style.width=stages[i].p+'%'; msg.textContent=stages[i].t;
+  i++; setTimeout(next,850);
+ }
+ next();
+}
+
+/* ---------- workspace simulation ---------- */
+var stopped=false,wsStep=0;
+var wsSequence=[
+ {task:0,log:'✓ Form sections completed and double-checked',stage:6,pct:74,field:null,state:'Working in browser'},
+ {task:1,log:'✓ All 6 vault documents uploaded to the portal',stage:7,pct:86,field:'6 documents uploaded from your vault ✓',state:'Documents uploaded'},
+ {task:2,log:'⚠ Waiting for you: please confirm the declaration in the checklist panel',stage:8,pct:92,field:null,state:'Waiting for student',approval:true},
+ {task:3,log:'◐ Ready for submission — the portal confirmation will be recorded here. No reference number exists until the portal itself confirms.',stage:9,pct:97,field:null,state:'Awaiting final confirmation'}
+];
+function wsLogAdd(html){var d=document.createElement('div');d.innerHTML='<span>'+html.charAt(0)+'</span> '+html.slice(2);document.getElementById('wsLog').appendChild(d)}
+function advanceWorkspace(){
+ if(stopped){showToast('AI is stopped. Resume it before continuing.');return}
+ if(wsStep>=wsSequence.length){showToast('Demo complete — in a real run, submission happens only after your confirmation and the portal\'s own confirmation is recorded. No confirmation number is ever invented.');return}
+ var s=wsSequence[wsStep];
+ var tasks=document.querySelectorAll('#wsTasks [data-task]');
+ tasks.forEach(function(t){t.classList.remove('run')});
+ if(tasks[s.task]){tasks[s.task].className='task done';tasks[s.task].querySelector('i').textContent='✓';tasks[s.task].childNodes[1].textContent=tasks[s.task].textContent.replace('— in progress','') }
+ if(tasks[s.task+1]){tasks[s.task+1].classList.add('run');var ic=tasks[s.task+1].querySelector('i');if(ic)ic.textContent='◐'}
+ var stages=document.querySelectorAll('#wsStages .stage');
+ stages.forEach(function(st,idx){if(idx<s.stage){st.classList.add('done');st.classList.remove('on')}else if(idx===s.stage||idx===s.stage+1){st.classList.add('on')}else{st.classList.remove('on')}});
+ document.getElementById('browserBar').style.width=s.pct+'%';
+ document.getElementById('browserPct').textContent=s.pct+'%';
+ if(s.field)document.getElementById('docField').innerHTML=s.field;
+ document.getElementById('wsAiState').textContent=s.state;
+ wsLogAdd(s.log);
+ if(s.approval){
+  document.getElementById('approvalBox').innerHTML='<div class="approval"><b style="font-size:13px;color:#FCD34D">⚠ Your action needed</b><p class="small" style="color:#E7DCC8;margin:5px 0 10px">The portal\'s legal declaration must be confirmed by <b>you personally</b> — the AI can never do this step.</p><button class="btn green sm" style="width:100%" onclick="approveDeclaration(this)">I confirm the declaration</button></div>';
+ }
+ wsStep++;
+}
+function approveDeclaration(btn){
+ btn.outerHTML='<span class="pill green" style="width:100%;justify-content:center">✓ Declaration confirmed by you</span>';
+ wsLogAdd('✓ Declaration confirmed by you personally');
+ showToast('Declaration confirmed. The AI can now proceed to the final step.');
+}
+function confirmStop(){
+ if(stopped){doResume();return}
+ document.getElementById('stopModal').classList.add('open');
+}
+function doStop(){
+ closeModal('stopModal'); stopped=true;
+ var b=document.getElementById('stopBtn'),s=document.getElementById('wsStatus');
+ b.innerHTML='▶ Resume AI'; b.classList.remove('red'); b.classList.add('green');
+ s.innerHTML='⛔ AI stopped by you — session paused instantly. Nothing will be submitted.'; s.className='pill red';
+ document.getElementById('wsAiState').textContent='Stopped by student';
+ document.getElementById('stepBtn').disabled=true;
+ showToast('AI stopped. The worker session is paused — no further actions will be taken.');
+}
+function doResume(){
+ stopped=false;
+ var b=document.getElementById('stopBtn'),s=document.getElementById('wsStatus');
+ b.innerHTML='⛔ STOP AI NOW'; b.classList.add('red'); b.classList.remove('green');
+ s.innerHTML='● Worker running · isolated session · approved domain only'; s.className='pill';
+ document.getElementById('wsAiState').textContent='Working in browser';
+ document.getElementById('stepBtn').disabled=false;
+ showToast('AI resumed in its isolated session.');
+}
+
+/* eligibility */
+var cgpa=document.getElementById('elCgpa');
+cgpa.addEventListener('input',function(){document.getElementById('cgpaVal').textContent=parseFloat(cgpa.value).toFixed(2)});
+function checkEligibility(btn){
+ if(btn){btn.classList.add('loading');btn.textContent='Checking…'}
+ setTimeout(function(){
+  if(btn){btn.classList.remove('loading');btn.textContent='Check my eligibility'}
+  var prog=document.getElementById('elProg').value;
+  var deg=document.getElementById('elDegree').value;
+  var g=parseFloat(cgpa.value);
+  var lang=document.getElementById('elLang').value;
+  var docs=document.getElementById('elDocs').value;
+  var reasons=[],verdict,cls;
+  if(deg==='none'){reasons.push('❌ A completed Bachelor\'s degree is required for this programme — you marked "still studying".');}
+  else{reasons.push('✓ Degree level matches the programme.');}
+  if(g>=3.0){reasons.push('✓ CGPA '+g.toFixed(2)+' is competitive for funded programmes.');}
+  else if(g>=2.5){reasons.push('⚠ CGPA '+g.toFixed(2)+' meets many minimums but funded places are competitive.');}
+  else{reasons.push('❌ CGPA '+g.toFixed(2)+' is below the typical minimum for these funded programmes.');}
+  if(lang==='ielts'){reasons.push('✓ English test score available.');}
+  else if(lang==='moi'){reasons.push('⚠ MOI works for some universities/programmes but not all — Applyra verifies acceptance on the official portal before applying. Some programmes (e.g. Fulbright guidance) expect a test score.');}
+  else{reasons.push('⚠ No English proof yet — many portals require IELTS/TOEFL or an accepted MOI. Add one to your vault.');}
+  if(docs==='full'){reasons.push('✓ Core vault documents are complete.');}
+  else if(docs==='partial'){reasons.push('⚠ Some core documents are still missing — the application cannot start until mandatory ones are uploaded.');}
+  else{reasons.push('❌ No documents uploaded yet — upload your passport and transcripts to your vault first.');}
+  var hasBlock=reasons.some(function(r){return r.indexOf('❌')===0});
+  var hasWarn=reasons.some(function(r){return r.indexOf('⚠')===0});
+  if(hasBlock){verdict='🔴 Not eligible yet — fix the blocked items below';cls='bad';}
+  else if(hasWarn){verdict='🟡 Potentially eligible — a few things to confirm';cls='mid';}
+  else{verdict='🟢 Eligible — you can authorise this application';cls='good';}
+  var box=document.getElementById('elResult');
+  box.className='result '+cls; box.style.animation='none'; void box.offsetWidth; box.style.animation='popIn .4s cubic-bezier(.22,1,.36,1)';
+  box.innerHTML='<b style="font-size:16px">'+verdict+'</b><div style="margin-top:10px;display:grid;gap:6px">'+reasons.map(function(r){return '<p>'+r+'</p>'}).join('')+'</div><p class="tiny muted" style="margin-top:10px">Demo checker — the real check runs against the live criteria on the official portal, plus your verified profile and documents.</p>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+ },650);
+}
+
+/* calculator */
+var calcN=document.getElementById('calcN');
+function calc(){
+ var n=parseInt(calcN.value,10);
+ document.getElementById('calcNVal').textContent=n;
+ var paid=Math.max(0,n-1),total=(paid*9.99).toFixed(2);
+ document.getElementById('calcOut').innerHTML='<b>'+n+' application'+(n>1?'s':'')+':</b> 1 free + '+paid+' × $9.99 = <b style="color:#A78BFA;font-size:18px">$'+total+'</b> <span class="muted">in Applyra fees</span><br><span class="small muted">Plus any fee the university portal itself charges — always shown separately before you authorise.</span>';
+}
+calcN.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
